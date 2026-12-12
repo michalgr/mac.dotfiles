@@ -18,7 +18,7 @@ fi
 
 # 2. Ensure target config directories exist (prevents Stow from folding ~/.config or ~/.gemini)
 mkdir -p "$HOME/.config"
-mkdir -p "$HOME/.gemini/config"
+mkdir -p "$HOME/.gemini"
 
 # 3. Clean up empty placeholder directories if present to let stow manage them
 if [ -d "$HOME/.config/helix" ] && [ -z "$(ls -A "$HOME/.config/helix" 2>/dev/null)" ]; then
@@ -29,9 +29,6 @@ if [ -d "$HOME/.config/ghostty" ] && [ -z "$(ls -A "$HOME/.config/ghostty" 2>/de
 fi
 if [ -d "$HOME/.gemini/rules" ] && [ ! -L "$HOME/.gemini/rules" ] && [ -z "$(ls -A "$HOME/.gemini/rules" 2>/dev/null)" ]; then
   rmdir "$HOME/.gemini/rules"
-fi
-if [ -d "$HOME/.gemini/config/skills" ] && [ ! -L "$HOME/.gemini/config/skills" ] && [ -z "$(ls -A "$HOME/.gemini/config/skills" 2>/dev/null)" ]; then
-  rmdir "$HOME/.gemini/config/skills"
 fi
 
 # 4. Stow dotfiles packages
